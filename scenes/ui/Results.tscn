@@ -1,0 +1,258 @@
+[gd_scene format=3 uid="uid://b5t8l18gokbff"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/TowerMapShell.tscn" id="1_shell"]
+[ext_resource type="PackedScene" uid="uid://ca85gyh815hnw" path="res://scenes/ui/MenuButton.tscn" id="2_button"]
+[ext_resource type="FontFile" uid="uid://cy5c7v1dv31dh" path="res://assets/fonts/CinzelDecorative-Regular.ttf" id="3_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/briefing_bg.png" id="5_background"]
+[ext_resource type="Script" path="res://scripts/ui/AnimatedButton.gd" id="6_animated_button"]
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+base_font = ExtResource("3_font")
+variation_embolden = 0.7
+
+[sub_resource type="Theme" id="Theme_cinzel"]
+default_font = SubResource("FontVariation_bold")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_main_menu"]
+
+[node name="Results" type="Control" unique_id=1164236962]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_cinzel")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -10
+follow_viewport_enabled = false
+
+[node name="Background" type="TextureRect" parent="BackgroundLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_background")
+expand_mode = 1
+stretch_mode = 6
+modulate = Color(1, 1, 1, 1)
+
+[node name="Dim" type="ColorRect" parent="BackgroundLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0431373, 0.0235294, 0.12549, 0.4)
+
+[node name="Shell" parent="." unique_id=557113252 instance=ExtResource("1_shell")]
+layout_mode = 1
+
+[node name="Background" parent="Shell" index="0"]
+visible = false
+
+[node name="Dim" parent="Shell" index="1"]
+visible = false
+
+[node name="Title" type="Label" parent="." unique_id=1827216552]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 170.0
+offset_right = 1280.0
+offset_bottom = 240.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_font_sizes/font_size = 36
+text = "CLIMB COMPLETE!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Summary" type="Label" parent="." unique_id=219473921]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 260.0
+offset_right = 1320.0
+offset_bottom = 306.0
+theme_override_colors/font_color = Color(0.956863, 0.85098, 0.658824, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Wallet" type="Label" parent="." unique_id=1188540924]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 310.0
+offset_right = 1220.0
+offset_bottom = 346.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChallengeTitle" type="Label" parent="." unique_id=184807737]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 358.0
+offset_right = 1320.0
+offset_bottom = 394.0
+theme_override_colors/font_color = Color(0.956863, 0.85098, 0.658824, 1)
+theme_override_font_sizes/font_size = 20
+text = "OPTIONAL CHALLENGES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rows" type="Control" parent="." unique_id=1384139304]
+anchors_preset = 0
+offset_left = 650.0
+offset_top = 400.0
+offset_right = 1270.0
+offset_bottom = 624.0
+
+[node name="ButtonColumn" type="VBoxContainer" parent="Shell/Frame"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -195.0
+offset_top = -344.0
+offset_right = 195.0
+offset_bottom = -199.0
+grow_horizontal = 2
+z_index = 10
+theme_override_constants/separation = 25
+
+[node name="NextFloorEntry" type="Control" parent="Shell/Frame/ButtonColumn"]
+layout_mode = 2
+custom_minimum_size = Vector2(390, 60)
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="NextFloor" parent="Shell/Frame/ButtonColumn/NextFloorEntry" unique_id=899329677 instance=ExtResource("2_button")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(390, 60)
+script = ExtResource("6_animated_button")
+focus_on_entrance = true
+enable_idle_pulse = true
+
+[node name="Title" parent="Shell/Frame/ButtonColumn/NextFloorEntry/NextFloor" index="4"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "START TO CLIMB"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MidnightEntry" type="Control" parent="Shell/Frame/ButtonColumn"]
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(390, 60)
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Midnight" parent="Shell/Frame/ButtonColumn/MidnightEntry" unique_id=1614185467 instance=ExtResource("2_button")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(390, 60)
+size_flags_horizontal = 4
+script = ExtResource("6_animated_button")
+enable_idle_pulse = false
+focus_on_entrance = true
+
+[node name="Title" parent="Shell/Frame/ButtonColumn/MidnightEntry/Midnight" index="4"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "VIEW THE ENDING"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TowerMapEntry" type="Control" parent="Shell/Frame/ButtonColumn"]
+layout_mode = 2
+custom_minimum_size = Vector2(390, 60)
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="TowerMap" parent="Shell/Frame/ButtonColumn/TowerMapEntry" unique_id=234704009 instance=ExtResource("2_button")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(390, 60)
+script = ExtResource("6_animated_button")
+enable_idle_pulse = false
+
+[node name="Title" parent="Shell/Frame/ButtonColumn/TowerMapEntry/TowerMap" index="4"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "TOWER MAP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuBarCenter" type="Control" parent="Shell/Frame"]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 787.0
+offset_right = 640.0
+offset_bottom = 829.0
+mouse_filter = 2
+z_index = 10
+
+[node name="MainMenu" type="Button" parent="Shell/Frame/MainMenuBarCenter" unique_id=310440580]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+z_index = 1
+alignment = 1
+theme_override_colors/font_color = Color(0.227451, 0.121569, 0.360784, 1)
+theme_override_colors/font_hover_color = Color(0.862745, 0.670588, 0.290196, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_main_menu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_main_menu")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_main_menu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_main_menu")
+text = "MAIN MENU"
+script = ExtResource("6_animated_button")
+enable_idle_pulse = false
+text_only = true

@@ -1,0 +1,49 @@
+{
+	"audio_muted": false,
+	"best_times": {},
+	"blend_bindings": {
+		"attune_green": {
+			"button": 10,
+			"key": 73
+		},
+		"attune_orange": {
+			"button": 9,
+			"key": 85
+		},
+		"attune_purple": {
+			"button": 8,
+			"key": 79
+		}
+	},
+	"challenge_bonus_claimed": {},
+	"challenge_data_version": 2,
+	"challenges": {},
+	"challenges_completed": {},
+	"colorblind_symbols": false,
+	"completed_floors": [],
+	"equipped": {
+		"accessories:face": "default_accessory_face",
+		"accessories:hair": "default_accessory_hair",
+		"accessories:head": "default_accessory_head",
+		"accessories:neck": "default_accessory_neck",
+		"dash_trail": "default_trail",
+		"hair": "default_hair",
+		"outfit": "default_outfit"
+	},
+	"equipped_items": {},
+	"music_volume": 1.0,
+	"owned_cosmetics": [
+		"default_trail",
+		"default_outfit",
+		"default_hair",
+		"default_accessory_head",
+		"default_accessory_face",
+		"default_accessory_neck",
+		"default_accessory_hair"
+	],
+	"owned_items": [],
+	"save_version": 1,
+	"sfx_volume": 1.0,
+	"unlock_animations_seen": [],
+	"wallet": 0
+}

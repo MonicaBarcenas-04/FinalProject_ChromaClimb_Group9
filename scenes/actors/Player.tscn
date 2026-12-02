@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/Player.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/actors/LumiAnimator.gd" id="4_animator"]
+[ext_resource type="SpriteFrames" path="res://assets/lumi/clean/lumi_frames.tres" id="2_sprite_frames"]
+[ext_resource type="Texture2D" path="res://assets/images/actors/PlayerAccent.svg" id="3_accent"]
+[ext_resource type="PackedScene" path="res://scenes/actors/CosmeticLayers.tscn" id="5_cosmetic_layers"]
+[ext_resource type="Script" path="res://scripts/actors/CosmeticAnchorMarker.gd" id="6_anchor_marker"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_player"]
+radius = 13.0
+height = 54.0
+
+[node name="Lumi" type="CharacterBody2D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -27)
+shape = SubResource("CapsuleShape2D_player")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("4_animator")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+offset = Vector2(-88, -248)
+scale = Vector2(0.37693, 0.37693)
+sprite_frames = ExtResource("2_sprite_frames")
+animation = &"idle"
+autoplay = "idle"
+texture_filter = 2
+
+[node name="Head" type="Marker2D" parent="Visual"]
+position = Vector2(0, -74)
+script = ExtResource("6_anchor_marker")
+
+[node name="Neck" type="Marker2D" parent="Visual"]
+position = Vector2(0, -50)
+script = ExtResource("6_anchor_marker")
+
+[node name="Back" type="Marker2D" parent="Visual"]
+position = Vector2(-17, -51)
+script = ExtResource("6_anchor_marker")
+
+[node name="CosmeticLayers" parent="Visual" instance=ExtResource("5_cosmetic_layers")]
+
+[node name="Attunement" type="Sprite2D" parent="Visual"]
+position = Vector2(0, -35.62)
+scale = Vector2(0.69, 1.08)
+texture = ExtResource("3_accent")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+limit_top = -20000
+limit_bottom = 1280

@@ -1,0 +1,77 @@
+{
+  "first_time_bonus": 50,
+  "floor_1": [
+    {
+      "id": "all_shards",
+      "name": "Rainbow Shards",
+      "icon": "◆",
+      "description": "Collect all Shards on this floor.",
+      "fail_text": "Not every Shard was collected."
+    },
+    {
+      "id": "s_rank_par",
+      "name": "Speed Rank",
+      "icon": "◷",
+      "description": "Finish under the floor's par time.",
+      "fail_text": "The run exceeded the floor's par time."
+    },
+    {
+      "id": "flawless",
+      "name": "Flawless Climb",
+      "icon": "⚙",
+      "description": "Lose no hearts.",
+      "fail_text": "A heart was lost."
+    },
+    {
+      "id": "no_dash",
+      "name": "No Dash",
+      "icon": "⇥⃠",
+      "description": "Reach the exit without using Dash.",
+      "fail_text": "You used Dash during this climb."
+    },
+    {
+      "id": "hazard_free",
+      "name": "Hazard-Free",
+      "icon": "⬟⃠",
+      "description": "Avoid every floor hazard.",
+      "fail_text": "Lumi touched a floor hazard."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "all_shards",
+      "name": "Rainbow Shards",
+      "icon": "◆",
+      "description": "Collect all Shards on this floor.",
+      "fail_text": "You reached the exit without every Shard."
+    },
+    {
+      "id": "s_rank_par",
+      "name": "Speed Rank",
+      "icon": "◷",
+      "description": "Finish under the floor's par time.",
+      "fail_text": "The timer passed the floor's par time."
+    },
+    {
+      "id": "flawless",
+      "name": "Flawless Climb",
+      "icon": "⚙",
+      "description": "Finish without a dangerous fall.",
+      "fail_text": "Lumi made a dangerous fall past a Checkpoint Gear."
+    },
+    {
+      "id": "no_dash",
+      "name": "No Dash",
+      "icon": "⇥⃠",
+      "description": "Reach the exit without using Dash.",
+      "fail_text": "You used Dash during this climb."
+    },
+    {
+      "id": "hazard_free",
+      "name": "Hazard-Free",
+      "icon": "⬟⃠",
+      "description": "Avoid every floor hazard.",
+      "fail_text": "Lumi touched a floor hazard."
+    }
+  ]
+}

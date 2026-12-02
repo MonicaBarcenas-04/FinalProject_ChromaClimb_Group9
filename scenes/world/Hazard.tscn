@@ -1,0 +1,74 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/Hazard.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/world/HazardVisual.gd" id="2_visual"]
+[ext_resource type="Texture2D" path="res://assets/images/world/SteamHazard.svg" id="3_steam"]
+[ext_resource type="Texture2D" path="res://pics/hazards/pendulum_blade_v2.png" id="4_pendulum"]
+[ext_resource type="Texture2D" path="res://assets/images/world/ShockwaveHazard.svg" id="5_shockwave"]
+[ext_resource type="Texture2D" path="res://assets/images/world/UmbraHazard.svg" id="6_umbra"]
+[ext_resource type="Texture2D" path="res://assets/images/world/UmbraEye.svg" id="8_eye"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_shockwave"]
+resource_local_to_scene = true
+radius = 24.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_steam"]
+resource_local_to_scene = true
+radius = 30.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_default"]
+resource_local_to_scene = true
+size = Vector2(60, 60)
+
+[node name="Hazard" type="Area2D"]
+script = ExtResource("1_script")
+
+[node name="ShockwaveCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_shockwave")
+
+[node name="SteamCollision" type="CollisionShape2D" parent="."]
+disabled = true
+shape = SubResource("CircleShape2D_steam")
+
+[node name="PendulumCollision" type="CollisionPolygon2D" parent="."]
+disabled = true
+polygon = PackedVector2Array(-12, 110, -14, 185, -18, 250, -22, 305, -22, 350, -17, 390, -9, 425, 0, 440, 9, 425, 17, 390, 22, 350, 22, 305, 18, 250, 14, 185, 12, 110)
+
+[node name="RectangleCollision" type="CollisionShape2D" parent="."]
+disabled = true
+shape = SubResource("RectangleShape2D_default")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_visual")
+
+[node name="Steam" type="Sprite2D" parent="Visual"]
+visible = false
+texture = ExtResource("3_steam")
+
+[node name="Pendulum" type="Node2D" parent="Visual"]
+visible = false
+
+[node name="Glow" type="Sprite2D" parent="Visual/Pendulum"]
+z_index = -1
+
+[node name="Blade" type="Sprite2D" parent="Visual/Pendulum"]
+texture = ExtResource("4_pendulum")
+
+[node name="Shockwave" type="Sprite2D" parent="Visual"]
+visible = false
+texture = ExtResource("5_shockwave")
+
+[node name="Umbra" type="Node2D" parent="Visual"]
+visible = false
+
+[node name="Body" type="Sprite2D" parent="Visual/Umbra"]
+texture = ExtResource("6_umbra")
+
+[node name="LeftEye" type="Sprite2D" parent="Visual/Umbra"]
+position = Vector2(-90, -20)
+texture = ExtResource("8_eye")
+
+[node name="RightEye" type="Sprite2D" parent="Visual/Umbra"]
+position = Vector2(90, -20)
+texture = ExtResource("8_eye")
+

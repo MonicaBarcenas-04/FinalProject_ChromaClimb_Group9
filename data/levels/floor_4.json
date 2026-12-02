@@ -1,0 +1,170 @@
+﻿{
+    "name":  "Chime Chamber",
+    "par_time":  240,
+    "challenge_shard_total":  18,
+    "description":  "Time your climb around Chime Shockwaves and crumbling glass in the Chime Chamber.",
+    "background":  "res://pics/backgrounds/floor4_chime_chamber_bg.png",
+    "checkpoints":  [
+                        {
+                            "id":  "checkpoint_15",
+                            "order":  1,
+                            "platform_id":  "route_15",
+                            "height":  15,
+                            "x":  967,
+                            "y":  51
+                        },
+                        {
+                            "id":  "checkpoint_27",
+                            "order":  2,
+                            "platform_id":  "route_27",
+                            "height":  27,
+                            "x":  1159,
+                            "y":  -717
+                        },
+                        {
+                            "id":  "checkpoint_39",
+                            "order":  3,
+                            "platform_id":  "route_39",
+                            "height":  39,
+                            "x":  775,
+                            "y":  -1485
+                        },
+                        {
+                            "id":  "checkpoint_51",
+                            "order":  4,
+                            "platform_id":  "route_51",
+                            "height":  51,
+                            "x":  1127,
+                            "y":  -2253
+                        },
+                        {
+                            "id":  "checkpoint_63",
+                            "order":  5,
+                            "platform_id":  "route_63",
+                            "height":  63,
+                            "x":  807,
+                            "y":  -3021
+                        },
+                        {
+                            "id":  "checkpoint_75",
+                            "order":  6,
+                            "platform_id":  "route_75",
+                            "height":  75,
+                            "x":  1159,
+                            "y":  -3789
+                        },
+                        {
+                            "id":  "checkpoint_87",
+                            "order":  7,
+                            "platform_id":  "route_87",
+                            "height":  87,
+                            "x":  775,
+                            "y":  -4557
+                        },
+                        {
+                            "id":  "checkpoint_99",
+                            "order":  8,
+                            "platform_id":  "route_99",
+                            "height":  99,
+                            "x":  967,
+                            "y":  -5325
+                        },
+                        {
+                            "id":  "floor_exit",
+                            "order":  9,
+                            "platform_id":  "finish",
+                            "height":  110,
+                            "x":  820,
+                            "y":  -6037
+                        }
+                    ],
+    "route":  {
+                  "start":  3,
+                  "end":  110,
+                  "step":  2,
+                  "columns":  [
+                                  -3,
+                                  3,
+                                  -2.5,
+                                  2.5,
+                                  -3,
+                                  3,
+                                  0
+                              ],
+                  "centered_columns":  true,
+                  "finish_column":  0,
+                  "colors":  [
+                                 "yellow",
+                                 "blue",
+                                 "red"
+                             ],
+                  "phase_cycle":  true,
+                  "checkpoint_every":  12,
+                  "shard_every":  3
+              },
+    "platform_colors":  {
+                            "route_19":  "orange",
+                            "route_23":  "orange",
+                            "route_29":  "green",
+                            "route_35":  "green",
+                            "route_41":  "purple",
+                            "route_47":  "purple"
+                        },
+    "hazards":  [
+                    {
+                        "type":  "shockwave",
+                        "x":  8,
+                        "y":  30
+                    },
+                    {
+                        "type":  "shockwave",
+                        "x":  8,
+                        "y":  66
+                    },
+                    {
+                        "type":  "shockwave",
+                        "x":  8,
+                        "y":  96
+                    }
+                ],
+    "per_platform_switching":  true,
+    "platform_switches":  {
+                              "route_17":  {
+                                               "switches":  true,
+                                               "color_sequence":  [
+                                                                      "yellow",
+                                                                      "blue",
+                                                                      "red"
+                                                                  ],
+                                               "phase_offset":  0
+                                           },
+                              "route_59":  {
+                                               "switches":  true,
+                                               "color_sequence":  [
+                                                                      "yellow",
+                                                                      "blue",
+                                                                      "red"
+                                                                  ],
+                                               "phase_offset":  3
+                                           },
+                              "route_73":  {
+                                               "switches":  true,
+                                               "color_sequence":  [
+                                                                      "yellow",
+                                                                      "blue",
+                                                                      "red"
+                                                                  ],
+                                               "phase_offset":  6
+                                           },
+                              "route_103":  {
+                                                "switches":  true,
+                                                "color_sequence":  [
+                                                                       "blue",
+                                                                       "red",
+                                                                       "yellow"
+                                                                   ],
+                                                "phase_offset":  0
+                                            }
+                          },
+    "switch_color_hold_seconds":  3
+}

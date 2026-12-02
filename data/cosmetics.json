@@ -1,0 +1,222 @@
+{
+  "categories": [
+    {
+      "id": "dash_trail",
+      "label": "DASH TRAILS",
+      "enabled": true,
+      "item_categories": ["dash_trail"],
+      "mode": "overlay",
+      "anchor": "Back",
+      "z_order": -1,
+      "target_height_px": 30,
+      "offset": [0, 4],
+      "in_game_enabled": true
+    },
+    {
+      "id": "outfit",
+      "label": "OUTFITS",
+      "enabled": true,
+      "item_categories": ["outfit"],
+      "mode": "recolor",
+      "anchor": "Head",
+      "z_order": 0,
+      "target_height_px": 72,
+      "offset": [0, 0],
+      "tint_strength": 0.35,
+      "colors": {"blue": "#55B9FF", "green": "#62D78A", "purple": "#B879FF", "red": "#F05E70", "orange": "#FFA34D", "yellow": "#F4DC65"},
+      "in_game_enabled": true
+    },
+    {
+      "id": "hair",
+      "label": "HAIR",
+      "enabled": true,
+      "item_categories": ["hair"],
+      "mode": "recolor",
+      "anchor": "Head",
+      "z_order": 0,
+      "target_height_px": 36,
+      "offset": [0, 0],
+      "tint_strength": 0.35,
+      "colors": {"blue": "#55B9FF", "green": "#62D78A", "purple": "#B879FF", "red": "#F05E70", "orange": "#FFA34D", "yellow": "#F4DC65"},
+      "in_game_enabled": true
+    },
+    {
+      "id": "accessories",
+      "label": "ACCESSORIES",
+      "enabled": true,
+      "item_categories": ["accessories"],
+      "mode": "overlay",
+      "anchor": "Head",
+      "z_order": 5,
+      "target_height_px": 24,
+      "offset": [0, -8],
+      "in_game_enabled": true,
+      "accessory_subcategories": [
+        {"id": "goggles", "label": "GOGGLES", "folder": "goggles", "id_prefix": "goggles_", "slot": "face"},
+        {"id": "hat", "label": "HATS", "folder": "hat", "id_prefix": "hat_", "slot": "head"},
+        {"id": "crown", "label": "CROWNS", "folder": "crown", "id_prefix": "crown_", "slot": "head"},
+        {"id": "bow", "label": "BOWS", "folder": "bow", "id_prefix": "bow_", "slot": "hair"},
+        {"id": "scarf", "label": "SCARVES", "folder": "scarf", "id_prefix": "scarf_", "slot": "neck"}
+      ],
+      "frame_anchor_offsets": {
+        "idle": [[0, 0]],
+        "walk": [[0, 0], [-1, 0], [0, 1], [1, 0]],
+        "jump": [[0, -1]],
+        "fall": [[0, 1]],
+        "dash": [[0, 0]],
+        "land": [[0, 2]],
+        "win": [[0, 0]]
+      },
+      "slots": {
+        "back": {"anchor": "Back", "z_order": -1, "target_height_px": 58, "offset": [0, 0], "in_game_enabled": true},
+        "neck": {"anchor": "Neck", "z_order": 2, "target_height_px": 27, "offset": [0, 2], "in_game_enabled": true},
+        "face": {"anchor": "Head", "z_order": 4, "target_height_px": 15, "offset": [0, -7], "in_game_enabled": true},
+        "head": {"anchor": "Head", "z_order": 5, "target_height_px": 25, "offset": [0, -5], "in_game_enabled": true},
+		"hair": {"anchor": "Head", "z_order": 6, "target_height_px": 18, "offset": [-5, -9], "in_game_enabled": true}
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "default_trail",
+      "category": "dash_trail",
+      "name": "Default Trail",
+      "color": "default",
+      "price": 0,
+      "rarity": "common",
+      "icon": "res://pics/cosmetics/trail_icon/trail_icon_purple_2.png",
+      "default": true,
+      "params": {
+        "color": "#FFFFFF",
+        "color_mode": "attuned",
+        "particle_count": 4,
+        "lifetime": 0.15,
+        "interval": 0.03,
+        "opacity": 0.22,
+        "offset_y": 4.0,
+        "scale": 1.0
+      }
+    },
+    {
+      "id": "violet_trail",
+      "category": "dash_trail",
+      "name": "Violet Trail",
+      "color": "purple",
+      "price": 40,
+      "rarity": "uncommon",
+      "icon": "res://pics/cosmetics/trail_icon/trail_icon_purple_1.png",
+      "default": false,
+      "params": {
+        "color": "#B958FF",
+        "color_mode": "fixed",
+        "particle_count": 5,
+        "lifetime": 0.18,
+        "interval": 0.03,
+        "opacity": 0.25,
+        "offset_y": 4.0,
+        "scale": 1.0
+      }
+    },
+    {
+      "id": "frost_trail",
+      "category": "dash_trail",
+      "name": "Frost Trail",
+      "color": "blue",
+      "price": 40,
+      "rarity": "uncommon",
+      "icon": "res://pics/cosmetics/trail_icon/trail_icon_blue.png",
+      "default": false,
+      "params": {
+        "color": "#69D7FF",
+        "color_mode": "fixed",
+        "particle_count": 5,
+        "lifetime": 0.18,
+        "interval": 0.03,
+        "opacity": 0.25,
+        "offset_y": 4.0,
+        "scale": 1.0
+      }
+    },
+    {
+      "id": "verdant_trail",
+      "category": "dash_trail",
+      "name": "Verdant Trail",
+      "color": "green",
+      "price": 60,
+      "rarity": "rare",
+      "icon": "res://pics/cosmetics/trail_icon/trail_icon_green.png",
+      "default": false,
+      "params": {
+        "color": "#77E67B",
+        "color_mode": "fixed",
+        "particle_count": 5,
+        "lifetime": 0.19,
+        "interval": 0.035,
+        "opacity": 0.25,
+        "offset_y": 4.0,
+        "scale": 1.0
+      }
+    },
+    {
+      "id": "ember_trail",
+      "category": "dash_trail",
+      "name": "Ember Trail",
+      "color": "orange",
+      "price": 60,
+      "rarity": "rare",
+      "icon": "res://pics/cosmetics/trail_icon/trail_icon_orange.png",
+      "default": false,
+      "params": {
+        "color": "#FF8738",
+        "color_mode": "fixed",
+        "particle_count": 5,
+        "lifetime": 0.19,
+        "interval": 0.035,
+        "opacity": 0.26,
+        "offset_y": 4.0,
+        "scale": 1.0
+      }
+    },
+    {
+      "id": "sunlit_trail",
+      "category": "dash_trail",
+      "name": "Sunlit Trail",
+      "color": "yellow",
+      "price": 100,
+      "rarity": "epic",
+      "icon": "res://pics/cosmetics/trail_icon/trail_icon_yellow.png",
+      "default": false,
+      "params": {
+        "color": "#FFE06A",
+        "color_mode": "fixed",
+        "particle_count": 6,
+        "lifetime": 0.2,
+        "interval": 0.035,
+        "opacity": 0.27,
+        "offset_y": 4.0,
+        "scale": 1.0
+      }
+    },
+    {
+      "id": "crimson_trail",
+      "category": "dash_trail",
+      "name": "Crimson Trail",
+      "color": "red",
+      "price": 100,
+      "rarity": "epic",
+      "icon": "res://pics/cosmetics/trail_icon/trail_icon_purple_2.png",
+      "default": false,
+      "params": {
+        "color": "#FF496A",
+        "color_mode": "fixed",
+        "icon_tint": "#FF496A",
+        "particle_count": 6,
+        "lifetime": 0.2,
+        "interval": 0.035,
+        "opacity": 0.27,
+        "offset_y": 4.0,
+        "scale": 1.0
+      }
+    }
+  ]
+}

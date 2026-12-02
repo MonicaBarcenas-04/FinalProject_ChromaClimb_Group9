@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="420" viewBox="0 0 1920 420">
+  <defs>
+    <linearGradient id="redBeam"><stop stop-color="#E63946" stop-opacity=".16"/><stop offset="1" stop-color="#E63946" stop-opacity="0"/></linearGradient>
+    <linearGradient id="yellowBeam"><stop stop-color="#FFC93C" stop-opacity=".16"/><stop offset="1" stop-color="#FFC93C" stop-opacity="0"/></linearGradient>
+    <linearGradient id="blueBeam"><stop stop-color="#2D6CDF" stop-opacity=".16"/><stop offset="1" stop-color="#2D6CDF" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g fill="#6B4A2A" stroke="#1E1B24" stroke-width="5">
+    <path d="M142 20l12 6 13-7 12 9-7 13 6 13 14 2v15l-14 3-6 13 7 12-12 11-13-7-13 6-2 14h-15l-3-14-13-6-12 7-11-12 7-13-6-12-14-3V68l14-2 6-13-7-12 12-11 13 7 12-6 3-14z"/>
+    <path d="M1730 228l12 6 13-7 12 9-7 13 6 13 14 2v15l-14 3-6 13 7 12-12 11-13-7-13 6-2 14h-15l-3-14-13-6-12 7-11-12 7-13-6-12-14-3v-15l14-2 6-13-7-12 12-11 13 7 12-6 3-14z"/>
+  </g>
+  <g fill="#FBF7EF" stroke="#1E1B24" stroke-width="4">
+    <circle cx="142" cy="93" r="20"/><circle cx="1776" cy="93" r="20"/>
+    <circle cx="142" cy="303" r="20"/><circle cx="1776" cy="303" r="20"/>
+  </g>
+  <g stroke="#1E1B24" stroke-width="3">
+    <path d="M142 73v40M122 93h40M1776 73v40M1756 93h40M142 283v40M122 303h40M1776 283v40M1756 303h40"/>
+  </g>
+  <path d="M200 135L458 190v90l-258-18z" fill="url(#redBeam)"/>
+  <path d="M1720 135l-258 55v90l258-18z" fill="url(#blueBeam)"/>
+  <path d="M200 345l258-40v55l-258 28z" fill="url(#yellowBeam)"/>
+</svg>

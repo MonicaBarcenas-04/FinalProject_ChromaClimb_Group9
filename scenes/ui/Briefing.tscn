@@ -1,0 +1,414 @@
+[gd_scene format=3 uid="uid://cfmu2uxpu30jl"]
+
+[ext_resource type="Script" path="res://scripts/ui/TrainingBriefing.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/briefing_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/briefing_card.png" id="3_card"]
+[ext_resource type="Texture2D" path="res://assets/ui/briefing_plate.png" id="4_plate"]
+[ext_resource type="Texture2D" path="res://assets/ui/briefing_button.png" id="5_button"]
+[ext_resource type="Texture2D" path="res://assets/images/world/CheckpointGear.png" id="6_gear"]
+[ext_resource type="Texture2D" path="res://assets/images/world/Shard.svg" id="7_shard"]
+[ext_resource type="Texture2D" path="res://assets/images/world/Spark.svg" id="8_spark"]
+[ext_resource type="FontFile" uid="uid://cy5c7v1dv31dh" path="res://assets/fonts/CinzelDecorative-Regular.ttf" id="9_font"]
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+base_font = ExtResource("9_font")
+variation_embolden = 0.7
+
+[sub_resource type="Theme" id="Theme_briefing"]
+default_font = SubResource("FontVariation_bold")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxButton"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxGlow"]
+bg_color = Color(1, 1, 1, 0.12)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.843137, 0.415686, 0.9)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="Briefing" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_briefing")
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = false
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+texture_filter = 1
+
+[node name="Card" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.20
+anchor_top = 0.05
+anchor_right = 0.79
+anchor_bottom = 0.77
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_card")
+expand_mode = 1
+stretch_mode = 3
+texture_filter = 1
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.22
+anchor_top = 0.12
+anchor_right = 0.77
+anchor_bottom = 0.22
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.12, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 56
+text = "TRAINING LEVEL: WINDING STAIRS"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_contents = true
+
+[node name="Intro" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.24
+anchor_top = 0.26
+anchor_right = 0.75
+anchor_bottom = 0.43
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.12, 1)
+theme_override_constants/outline_size = 2
+theme_override_constants/line_spacing = 6
+theme_override_font_sizes/font_size = 36
+text = "Welcome to the Clock Tower! Lumi climbs the winding stairs by matching the color of each platform. Collect the Shards and reach the Checkpoint Gear at the top."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_contents = true
+
+[node name="Goals" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.23
+anchor_top = 0.45
+anchor_right = 0.76
+anchor_bottom = 0.61
+grow_horizontal = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="ReachGoal" type="Control" parent="Goals"]
+custom_minimum_size = Vector2(300, 170)
+layout_mode = 2
+
+[node name="ReachIcon" type="TextureRect" parent="Goals/ReachGoal"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.0
+offset_top = 0.0
+offset_right = 48.0
+offset_bottom = 96.0
+texture = ExtResource("6_gear")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReachPlate" type="TextureRect" parent="Goals/ReachGoal"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -135.0
+offset_top = -60.0
+offset_right = 135.0
+offset_bottom = 0.0
+texture = ExtResource("4_plate")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ReachLabel" type="Label" parent="Goals/ReachGoal"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -118.0
+offset_top = -48.0
+offset_right = 118.0
+offset_bottom = -12.0
+theme_override_colors/font_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_font_sizes/font_size = 26
+text = "REACH THE GEAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_contents = true
+
+[node name="ShardGoal" type="Control" parent="Goals"]
+custom_minimum_size = Vector2(300, 170)
+layout_mode = 2
+
+[node name="ShardIcon" type="TextureRect" parent="Goals/ShardGoal"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.0
+offset_top = 0.0
+offset_right = 48.0
+offset_bottom = 96.0
+texture = ExtResource("7_shard")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShardPlate" type="TextureRect" parent="Goals/ShardGoal"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -135.0
+offset_top = -60.0
+offset_right = 135.0
+offset_bottom = 0.0
+texture = ExtResource("4_plate")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShardLabel" type="Label" parent="Goals/ShardGoal"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -118.0
+offset_top = -48.0
+offset_right = 118.0
+offset_bottom = -12.0
+theme_override_colors/font_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_font_sizes/font_size = 26
+text = "COLLECT 16 SHARDS"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_contents = true
+
+[node name="DashGoal" type="Control" parent="Goals"]
+custom_minimum_size = Vector2(300, 170)
+layout_mode = 2
+
+[node name="DashIcon" type="TextureRect" parent="Goals/DashGoal"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.0
+offset_top = 0.0
+offset_right = 48.0
+offset_bottom = 96.0
+texture = ExtResource("8_spark")
+expand_mode = 1
+stretch_mode = 5
+rotation = 1.570796
+
+[node name="DashPlate" type="TextureRect" parent="Goals/DashGoal"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -135.0
+offset_top = -60.0
+offset_right = 135.0
+offset_bottom = 0.0
+texture = ExtResource("4_plate")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DashLabel" type="Label" parent="Goals/DashGoal"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -118.0
+offset_top = -48.0
+offset_right = 118.0
+offset_bottom = -12.0
+theme_override_colors/font_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_font_sizes/font_size = 26
+text = "LEARN TO DASH"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_contents = true
+
+[node name="HowToPlay" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 0.20
+anchor_top = 0.65
+anchor_right = 0.49
+anchor_bottom = 0.78
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = "HOW TO PLAY"
+theme_override_styles/normal = SubResource("StyleBoxButton")
+theme_override_styles/hover = SubResource("StyleBoxGlow")
+theme_override_styles/pressed = SubResource("StyleBoxGlow")
+theme_override_styles/focus = SubResource("StyleBoxGlow")
+theme_override_colors/font_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_font_sizes/font_size = 44
+
+[node name="HowArt" type="NinePatchRect" parent="HowToPlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("5_button")
+patch_margin_left = 80
+patch_margin_top = 20
+patch_margin_right = 80
+patch_margin_bottom = 20
+
+[node name="StartClimbing" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 0.50
+anchor_top = 0.65
+anchor_right = 0.79
+anchor_bottom = 0.78
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = "START CLIMBING"
+theme_override_styles/normal = SubResource("StyleBoxButton")
+theme_override_styles/hover = SubResource("StyleBoxGlow")
+theme_override_styles/pressed = SubResource("StyleBoxGlow")
+theme_override_styles/focus = SubResource("StyleBoxGlow")
+theme_override_colors/font_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_font_sizes/font_size = 44
+
+[node name="StartArt" type="NinePatchRect" parent="StartClimbing"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("5_button")
+patch_margin_left = 80
+patch_margin_top = 20
+patch_margin_right = 80
+patch_margin_bottom = 20
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 1
+anchor_left = 0.39
+anchor_top = 0.80
+anchor_right = 0.60
+anchor_bottom = 0.91
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = "BACK"
+theme_override_styles/normal = SubResource("StyleBoxButton")
+theme_override_styles/hover = SubResource("StyleBoxGlow")
+theme_override_styles/pressed = SubResource("StyleBoxGlow")
+theme_override_styles/focus = SubResource("StyleBoxGlow")
+theme_override_colors/font_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_font_sizes/font_size = 40
+
+[node name="BackArt" type="NinePatchRect" parent="Back"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("4_plate")
+
+[node name="HowOverlay" type="CanvasLayer" parent="."]
+visible = false
+layer = 40
+
+[node name="Shade" type="ColorRect" parent="HowOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.02, 0.01, 0.06, 0.82)
+
+[node name="HowCard" type="Control" parent="HowOverlay"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -320.0
+offset_right = 500.0
+offset_bottom = 320.0
+
+[node name="HowText" type="Label" parent="HowOverlay/HowCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = 120.0
+offset_right = -100.0
+offset_bottom = -180.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_font_sizes/font_size = 24
+text = "A/D or the arrow keys move Lumi.
+SPACE jumps.
+SHIFT gives Lumi a short upward dash.
+J, K, and L attune Lumi to Red, Yellow, and Blue.
+Match each colored platform before landing."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="HowClose" type="Button" parent="HowOverlay/HowCard"]
+layout_mode = 1
+anchor_left = 0.34
+anchor_top = 0.82
+anchor_right = 0.66
+anchor_bottom = 0.94
+text = "CLOSE"
+theme_override_styles/normal = SubResource("StyleBoxButton")
+theme_override_styles/hover = SubResource("StyleBoxGlow")
+theme_override_styles/pressed = SubResource("StyleBoxGlow")
+theme_override_styles/focus = SubResource("StyleBoxGlow")
+theme_override_colors/font_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_font_sizes/font_size = 36

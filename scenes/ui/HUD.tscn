@@ -1,0 +1,294 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/images/ui/LevelHUDFrame.png" id="1_frame"]
+[ext_resource type="FontFile" path="res://assets/fonts/CinzelDecorative-Regular.ttf" id="2_font"]
+
+[sub_resource type="FontVariation" id="FontVariation_hud"]
+base_font = ExtResource("2_font")
+variation_embolden = 0.7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_challenge"]
+bg_color = Color(0.0509804, 0.027451, 0.0862745, 0.76)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.690196, 0.552941, 0.341176, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxFlat_stage"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxFlat_tutorial"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icon"]
+bg_color = Color(0.168627, 0.152941, 0.2, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.290196, 0.270588, 0.321569, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quit"]
+bg_color = Color(0.901961, 0.223529, 0.27451, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.117647, 0.105882, 0.141176, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quit_hover"]
+bg_color = Color(1, 0.4, 0.439216, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.984314, 0.968627, 0.937255, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="HUD" type="CanvasLayer"]
+layer = 20
+
+[node name="FrameCanvas" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Frame" type="TextureRect" parent="FrameCanvas"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_frame")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+
+
+[node name="MeterTrack" type="ColorRect" parent="UI"]
+offset_left = 26.0
+offset_top = 172.0
+offset_right = 54.0
+offset_bottom = 910.0
+mouse_filter = 2
+color = Color(0.055, 0.035, 0.075, 0.82)
+
+[node name="HeightFill" type="ColorRect" parent="UI"]
+offset_left = 31.0
+offset_top = 910.0
+offset_right = 49.0
+offset_bottom = 910.0
+mouse_filter = 2
+color = Color(0.901961, 0.223529, 0.27451, 1)
+
+[node name="LeftPanel" type="Control" parent="UI"]
+offset_left = 118.0
+offset_top = 22.0
+offset_right = 366.0
+offset_bottom = 130.0
+mouse_filter = 2
+
+[node name="Score" type="Label" parent="UI/LeftPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -114.0
+offset_top = -48.0
+offset_right = 114.0
+offset_bottom = -8.0
+theme_override_fonts/font = SubResource("FontVariation_hud")
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.12, 1)
+theme_override_font_sizes/font_size = 30
+text = "SCORE 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Height" type="Label" parent="UI/LeftPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -114.0
+offset_top = 8.0
+offset_right = 114.0
+offset_bottom = 46.0
+theme_override_fonts/font = SubResource("FontVariation_hud")
+theme_override_colors/font_color = Color(0.788235, 0.760784, 0.854902, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.12, 1)
+theme_override_font_sizes/font_size = 22
+text = "HEIGHT 0 M"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterPanel" type="Control" parent="UI"]
+offset_left = 664.0
+offset_top = 22.0
+offset_right = 1256.0
+offset_bottom = 130.0
+mouse_filter = 2
+
+[node name="Timer" type="Label" parent="UI/CenterPanel"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 10.0
+offset_top = -8.0
+offset_right = 582.0
+offset_bottom = 32.0
+theme_override_fonts/font = SubResource("FontVariation_hud")
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.12, 1)
+theme_override_font_sizes/font_size = 40
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Objective" type="Label" parent="UI/CenterPanel"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 40.0
+offset_right = 582.0
+offset_bottom = 72.0
+theme_override_fonts/font = SubResource("FontVariation_hud")
+theme_override_colors/font_color = Color(0.956863, 0.85098, 0.658824, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.12, 1)
+theme_override_font_sizes/font_size = 18
+text = "OBJECTIVE"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 0
+
+[node name="RightPanel" type="Control" parent="UI"]
+offset_left = 1484.0
+offset_top = 22.0
+offset_right = 1804.0
+offset_bottom = 130.0
+mouse_filter = 2
+
+[node name="Shards" type="Label" parent="UI/RightPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -138.0
+offset_top = -40.0
+offset_right = 162.0
+offset_bottom = -2.0
+theme_override_fonts/font = SubResource("FontVariation_hud")
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.12, 1)
+theme_override_font_sizes/font_size = 30
+text = "SHARDS 0 / 16"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DashStatus" type="Label" parent="UI/RightPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -138.0
+offset_top = 4.0
+offset_right = 162.0
+offset_bottom = 42.0
+theme_override_fonts/font = SubResource("FontVariation_hud")
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.12, 1)
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_font_sizes/font_size = 22
+text = "DASH READY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quit" type="Button" parent="UI"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -236.0
+offset_top = 142.0
+offset_right = -116.0
+offset_bottom = 186.0
+theme_override_fonts/font = SubResource("FontVariation_hud")
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_quit")
+theme_override_styles/hover = SubResource("StyleBoxFlat_quit_hover")
+text = "QUIT"
+
+[node name="ChallengePill" type="Panel" parent="UI"]
+offset_left = 1280.0
+offset_top = 88.0
+offset_right = 1470.0
+offset_bottom = 132.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_challenge")
+
+[node name="ChallengeShards" type="Label" parent="UI/ChallengePill"]
+offset_left = 8.0
+offset_top = 2.0
+offset_right = 182.0
+offset_bottom = 42.0
+theme_override_fonts/font = SubResource("FontVariation_hud")
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_font_sizes/font_size = 18
+text = "◆  0 / 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TutorialPanel" type="Panel" parent="UI"]
+offset_left = 430.0
+offset_top = 1010.0
+offset_right = 1490.0
+offset_bottom = 1055.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_tutorial")
+
+[node name="Tutorial" type="Label" parent="UI/TutorialPanel"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1060.0
+offset_bottom = 45.0
+theme_override_fonts/font = SubResource("FontVariation_hud")
+theme_override_colors/font_color = Color(0.12549, 0.109804, 0.141176, 1)
+theme_override_font_sizes/font_size = 16
+text = "Press J, K or L to switch color. You can only stand on your color."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+

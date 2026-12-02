@@ -1,0 +1,170 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" uid="uid://ca85gyh815hnw" path="res://scenes/ui/MenuButton.tscn" id="1_button"]
+[ext_resource type="Texture2D" path="res://assets/images/ui/OrnateFantasyClocktowerFrame.png" id="2_frame"]
+[ext_resource type="FontFile" uid="uid://cy5c7v1dv31dh" path="res://assets/fonts/CinzelDecorative-Regular.ttf" id="3_font"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ActionButton.tscn" id="4_action"]
+[ext_resource type="Script" path="res://scripts/ui/AnimatedButton.gd" id="5_animated_button"]
+[ext_resource type="Script" path="res://scripts/ui/QuitConfirmation.gd" id="6_dialog"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dialog"]
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+base_font = ExtResource("3_font")
+variation_embolden = 0.7
+
+[sub_resource type="Theme" id="Theme_cinzel"]
+default_font = SubResource("FontVariation_bold")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_main_menu"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_scroll_action"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[node name="QuitConfirmation" type="CanvasLayer"]
+layer = 40
+process_mode = 3
+script = ExtResource("6_dialog")
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.01, 0.06, 0.76)
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = 535.0
+offset_top = 90.0
+offset_right = 1385.0
+offset_bottom = 990.0
+theme = SubResource("Theme_cinzel")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dialog")
+
+[node name="OrnateFrame" type="TextureRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_frame")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Panel"]
+offset_left = 80.0
+offset_top = 82.0
+offset_right = 770.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_font_sizes/font_size = 36
+text = "LEAVE THE CLIMB?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Message" type="Label" parent="Panel"]
+offset_left = 80.0
+offset_top = 205.0
+offset_right = 770.0
+offset_bottom = 255.0
+theme_override_colors/font_color = Color(0.956863, 0.85098, 0.658824, 1)
+theme_override_font_sizes/font_size = 22
+text = "Are you sure you want to quit the game?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeepPlaying" parent="Panel" instance=ExtResource("1_button")]
+offset_left = 225.0
+offset_top = 380.0
+offset_right = 625.0
+offset_bottom = 460.0
+script = ExtResource("5_animated_button")
+hover_scale = 1.08
+press_scale = 0.94
+anim_time = 0.12
+focus_on_entrance = true
+theme_override_colors/font_color = Color(0.227451, 0.121569, 0.360784, 1)
+theme_override_colors/font_hover_color = Color(0.541176, 0.352941, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.227451, 0.121569, 0.360784, 1)
+theme_override_colors/font_focus_color = Color(0.227451, 0.121569, 0.360784, 1)
+theme_override_colors/font_disabled_color = Color(0.227451, 0.121569, 0.360784, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_scroll_action")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_scroll_action")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_scroll_action")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_scroll_action")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_scroll_action")
+text = "KEEP PLAYING"
+alignment = 1
+clip_text = false
+
+[node name="QuitButton" parent="Panel" instance=ExtResource("1_button")]
+offset_left = 225.0
+offset_top = 480.0
+offset_right = 625.0
+offset_bottom = 560.0
+script = ExtResource("5_animated_button")
+hover_scale = 1.08
+press_scale = 0.94
+anim_time = 0.12
+theme_override_colors/font_color = Color(0.227451, 0.121569, 0.360784, 1)
+theme_override_colors/font_hover_color = Color(0.541176, 0.352941, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.227451, 0.121569, 0.360784, 1)
+theme_override_colors/font_focus_color = Color(0.227451, 0.121569, 0.360784, 1)
+theme_override_colors/font_disabled_color = Color(0.227451, 0.121569, 0.360784, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_scroll_action")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_scroll_action")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_scroll_action")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_scroll_action")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_scroll_action")
+text = "QUIT TO DESKTOP"
+alignment = 1
+clip_text = false
+
+[node name="MainMenuBar" type="Control" parent="Panel"]
+z_index = 2
+offset_left = 210.0
+offset_top = 778.0
+offset_right = 640.0
+offset_bottom = 820.0
+mouse_filter = 1
+
+[node name="MainMenu" parent="Panel/MainMenuBar" instance=ExtResource("4_action")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+script = ExtResource("5_animated_button")
+hover_scale = 1.08
+press_scale = 0.94
+anim_time = 0.12
+text_only = true
+theme_override_colors/font_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_main_menu")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_main_menu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_main_menu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_main_menu")
+text = "MAIN MENU"
+horizontal_alignment = 1
+vertical_alignment = 1

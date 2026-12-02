@@ -1,0 +1,124 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/TowerMapContent.tscn" id="1_shell"]
+[ext_resource type="PackedScene" path="res://scenes/ui/FloorButton.tscn" id="2_floor"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ActionButton.tscn" id="3_action"]
+[ext_resource type="FontFile" uid="uid://cy5c7v1dv31dh" path="res://assets/fonts/CinzelDecorative-Regular.ttf" id="5_font"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SharedBackground.tscn" id="6_background"]
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+base_font = ExtResource("5_font")
+variation_embolden = 0.7
+
+[sub_resource type="Theme" id="Theme_cinzel"]
+default_font = SubResource("FontVariation_bold")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_back"]
+
+[node name="TowerMap" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_cinzel")
+
+[node name="Background" parent="." instance=ExtResource("6_background")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shell" parent="." instance=ExtResource("1_shell")]
+layout_mode = 1
+
+[node name="Title" type="Label" parent="."]
+offset_left = 700.0
+offset_top = 174.0
+offset_right = 1220.0
+offset_bottom = 234.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_font_sizes/font_size = 28
+text = "THE GREAT CLOCK TOWER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="."]
+offset_left = 620.0
+offset_top = 256.0
+offset_right = 1300.0
+offset_bottom = 294.0
+theme_override_colors/font_color = Color(0.956863, 0.85098, 0.658824, 1)
+theme_override_font_sizes/font_size = 22
+text = "Choose a floor to begin your climb."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FloorButtons" type="Control" parent="."]
+offset_left = 690.0
+offset_top = 300.0
+offset_right = 1230.0
+offset_bottom = 820.0
+
+[node name="Training" parent="FloorButtons" instance=ExtResource("2_floor")]
+offset_right = 540.0
+offset_bottom = 80.0
+text = "Winding Stairs"
+
+[node name="Floor1" parent="FloorButtons" instance=ExtResource("2_floor")]
+offset_top = 88.0
+offset_right = 540.0
+offset_bottom = 168.0
+text = "Floor 1  ·  Gearworks Base"
+
+[node name="Floor2" parent="FloorButtons" instance=ExtResource("2_floor")]
+offset_top = 176.0
+offset_right = 540.0
+offset_bottom = 256.0
+text = "Floor 2  ·  Pendulum Hall"
+
+[node name="Floor3" parent="FloorButtons" instance=ExtResource("2_floor")]
+offset_top = 264.0
+offset_right = 540.0
+offset_bottom = 344.0
+text = "Floor 3  ·  Gallery of Glass"
+
+[node name="Floor4" parent="FloorButtons" instance=ExtResource("2_floor")]
+offset_top = 352.0
+offset_right = 540.0
+offset_bottom = 432.0
+text = "Floor 4  ·  Chime Chamber"
+
+[node name="Floor5" parent="FloorButtons" instance=ExtResource("2_floor")]
+offset_top = 440.0
+offset_right = 540.0
+offset_bottom = 520.0
+text = "Floor 5  ·  The Apex Dial"
+
+[node name="Back" parent="." instance=ExtResource("3_action")]
+offset_left = 760.0
+offset_top = 846.0
+offset_right = 1160.0
+offset_bottom = 926.0
+theme_override_colors/font_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_colors/font_hover_color = Color(0.541176, 0.352941, 0.0, 1)
+theme_override_colors/font_pressed_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_colors/font_focus_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_colors/font_disabled_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxEmpty_back")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_back")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_back")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_back")
+text = "MAIN MENU"
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)

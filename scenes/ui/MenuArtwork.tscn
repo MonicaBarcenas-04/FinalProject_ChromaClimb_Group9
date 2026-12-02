@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dwx5igp03oub2"]
+
+[ext_resource type="Texture2D" uid="uid://cefmg5sjkm4ft" path="res://assets/images/ui/MenuArtwork.svg" id="1_art"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MenuGear.tscn" id="2_gear"]
+
+[node name="MenuArtwork" type="Control" unique_id=1326038877]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Illustration" type="Sprite2D" parent="." unique_id=1467011533]
+z_index = -1
+position = Vector2(964, 552)
+texture = ExtResource("1_art")
+
+[node name="LargeGear" parent="." unique_id=479052173 instance=ExtResource("2_gear")]
+position = Vector2(1695, 640)
+rotation = 2.3812513
+scale = Vector2(0.8, 0.8)
+
+[node name="SmallGear" parent="." unique_id=793011855 instance=ExtResource("2_gear")]
+position = Vector2(1740, 960)
+rotation = 2.3812513
+scale = Vector2(0.44, 0.44)
+radius = 44.0

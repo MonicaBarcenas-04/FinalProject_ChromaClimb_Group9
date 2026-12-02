@@ -1,0 +1,73 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/Platform.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+resource_local_to_scene = true
+size = Vector2(180, 26)
+
+[node name="Platform" type="StaticBody2D"]
+script = ExtResource("1_script")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_platform")
+one_way_collision = true
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Body" type="Polygon2D" parent="Visual"]
+polygon = PackedVector2Array(-90, -13, 90, -13, 90, 13, -90, 13)
+color = Color(0.901961, 0.223529, 0.27451, 1)
+
+[node name="Outline" type="Line2D" parent="Visual"]
+points = PackedVector2Array(-90, -13, 90, -13, 90, 13, -90, 13, -90, -13)
+width = 5.0
+default_color = Color(0.117647, 0.105882, 0.141176, 1)
+closed = true
+
+[node name="Stripe" type="ColorRect" parent="Visual"]
+offset_left = -82.0
+offset_top = -9.0
+offset_right = 82.0
+offset_bottom = -3.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.48)
+
+[node name="CircleSymbol" type="Node2D" parent="Visual"]
+
+[node name="Fill" type="Polygon2D" parent="Visual/CircleSymbol"]
+polygon = PackedVector2Array(0, -11, 4.2, -10.2, 7.8, -7.8, 10.2, -4.2, 11, 0, 10.2, 4.2, 7.8, 7.8, 4.2, 10.2, 0, 11, -4.2, 10.2, -7.8, 7.8, -10.2, 4.2, -11, 0, -10.2, -4.2, -7.8, -7.8, -4.2, -10.2)
+color = Color(1, 1, 1, 0.95)
+
+[node name="Outline" type="Line2D" parent="Visual/CircleSymbol"]
+points = PackedVector2Array(0, -9, 4, -8, 7, -6, 9, -3, 9, 0, 9, 3, 7, 6, 4, 8, 0, 9, -4, 8, -7, 6, -9, 3, -9, 0, -9, -3, -7, -6, -4, -8, 0, -9)
+width = 3.0
+default_color = Color(0.117647, 0.105882, 0.141176, 1)
+
+[node name="TriangleSymbol" type="Node2D" parent="Visual"]
+visible = false
+
+[node name="Fill" type="Polygon2D" parent="Visual/TriangleSymbol"]
+polygon = PackedVector2Array(0, -12, 12, 12, -12, 12)
+color = Color(1, 1, 1, 0.92)
+
+[node name="Outline" type="Line2D" parent="Visual/TriangleSymbol"]
+points = PackedVector2Array(0, -12, 12, 12, -12, 12, 0, -12)
+width = 3.0
+default_color = Color(0.117647, 0.105882, 0.141176, 1)
+
+[node name="SquareSymbol" type="Node2D" parent="Visual"]
+visible = false
+
+[node name="Fill" type="Polygon2D" parent="Visual/SquareSymbol"]
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+color = Color(1, 1, 1, 0.9)
+
+[node name="Outline" type="Line2D" parent="Visual/SquareSymbol"]
+points = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12, -12, -12)
+width = 3.0
+default_color = Color(0.117647, 0.105882, 0.141176, 1)
+
+[node name="Artwork" type="Sprite2D" parent="Visual"]
+visible = false
+texture = null

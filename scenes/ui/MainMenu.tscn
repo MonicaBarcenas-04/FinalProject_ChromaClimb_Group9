@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://f2a6xpge86fv"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/SharedBackground.tscn" id="1_background"]
+[ext_resource type="PackedScene" uid="uid://ca85gyh815hnw" path="res://scenes/ui/MenuButton.tscn" id="3_button"]
+[ext_resource type="FontFile" uid="uid://cy5c7v1dv31dh" path="res://assets/fonts/CinzelDecorative-Regular.ttf" id="4_font"]
+[ext_resource type="Script" uid="uid://mr03jn5fr7d" path="res://scripts/ui/WordmarkAnimation.gd" id="5_wordmark"]
+[ext_resource type="Texture2D" uid="uid://d2f40cgrhvoj6" path="res://assets/images/ui/Chroma-Climb-Logo-ClockBase.png" id="6_logo"]
+[ext_resource type="Texture2D" uid="uid://bfmfdinsqgn4a" path="res://assets/images/ui/Chroma-Climb-ClockHand.png" id="7_clock_hand"]
+[ext_resource type="Script" uid="uid://5wa3c6t6l230" path="res://scripts/ui/ClockHandAnimation.gd" id="8_clock_animation"]
+[ext_resource type="Script" path="res://scripts/ui/AnimatedButton.gd" id="9_animated_button"]
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+base_font = ExtResource("4_font")
+variation_embolden = 0.7
+
+[sub_resource type="Theme" id="Theme_cinzel"]
+default_font = SubResource("FontVariation_bold")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_panel"]
+
+[node name="MainMenu" type="Control" unique_id=414693166]
+layout_mode = 3
+anchors_preset = 15
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_cinzel")
+
+[node name="Background" parent="." instance=ExtResource("1_background")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="TextureRect" parent="." unique_id=109893339]
+layout_mode = 0
+offset_left = 268.0
+offset_top = 66.0
+offset_right = 1652.0
+offset_bottom = 459.0
+mouse_filter = 2
+texture = ExtResource("6_logo")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("5_wordmark")
+
+[node name="ClockHandAnimation" type="Node2D" parent="Logo" unique_id=1643730547]
+script = ExtResource("8_clock_animation")
+
+[node name="ClockHand" type="Sprite2D" parent="Logo/ClockHandAnimation" unique_id=949122824]
+texture = ExtResource("7_clock_hand")
+
+[node name="MenuPanel" type="Panel" parent="." unique_id=313293502]
+layout_mode = 0
+offset_left = 711.0
+offset_top = 453.0
+offset_right = 1209.0
+offset_bottom = 1009.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_panel")
+
+[node name="ButtonList" type="VBoxContainer" parent="MenuPanel" unique_id=1298190704]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 62.0
+offset_right = 449.0
+offset_bottom = 494.0
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="Climb" parent="MenuPanel/ButtonList" unique_id=768292708 instance=ExtResource("3_button")]
+layout_mode = 2
+script = ExtResource("9_animated_button")
+focus_on_entrance = true
+
+[node name="Workshop" parent="MenuPanel/ButtonList" unique_id=126166912 instance=ExtResource("3_button")]
+layout_mode = 2
+script = ExtResource("9_animated_button")
+
+[node name="Settings" parent="MenuPanel/ButtonList" unique_id=762289010 instance=ExtResource("3_button")]
+layout_mode = 2
+script = ExtResource("9_animated_button")
+
+[node name="Quit" parent="MenuPanel/ButtonList" unique_id=590742639 instance=ExtResource("3_button")]
+layout_mode = 2
+script = ExtResource("9_animated_button")

@@ -1,0 +1,92 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/TowerBackdrop.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/images/world/TowerPattern.svg" id="2_pattern"]
+[ext_resource type="Texture2D" path="res://assets/images/world/TowerStars.svg" id="3_stars"]
+[ext_resource type="Texture2D" path="res://assets/images/world/ApexDial.svg" id="4_dial"]
+[ext_resource type="Texture2D" path="res://assets/images/world/EnchantedClocktowerHall.png" id="5_training_background"]
+[ext_resource type="Texture2D" path="res://assets/images/world/ClockworkCathedralInTheClouds.png" id="6_floor_1_background"]
+
+[node name="TowerBackdrop" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Background" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-20000, -20000, 2000, -20000, 2000, 20000, -20000, 20000)
+color = Color(0.164706, 0.101961, 0.070588, 1)
+
+[node name="LeftShade" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -20000, 458, -20000, 458, 20000, 0, 20000)
+color = Color(0.09, 0.07, 0.11, 0.72)
+
+[node name="RightShade" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(1462, -20000, 1920, -20000, 1920, 20000, 1462, 20000)
+color = Color(0.09, 0.07, 0.11, 0.72)
+
+[node name="CenterShade" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(480, -20000, 1440, -20000, 1440, 20000, 480, 20000)
+color = Color(0.05, 0.04, 0.1, 0.64)
+
+[node name="LeftWall" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(458, -20000, 480, -20000, 480, 20000, 458, 20000)
+color = Color(0.419608, 0.352941, 0.270588, 1)
+
+[node name="RightWall" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(1440, -20000, 1462, -20000, 1462, 20000, 1440, 20000)
+color = Color(0.419608, 0.352941, 0.270588, 1)
+
+[node name="Pattern" type="Sprite2D" parent="."]
+position = Vector2(0, -20000)
+centered = false
+texture_repeat = 1
+texture = ExtResource("2_pattern")
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 40000)
+
+[node name="Stars" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -20000)
+centered = false
+texture_repeat = 1
+texture = ExtResource("3_stars")
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 40000)
+
+[node name="ApexDial" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(960, -500)
+texture = ExtResource("4_dial")
+
+[node name="TrainingBackground" type="CanvasLayer" parent="."]
+visible = false
+layer = -1
+
+[node name="Image" type="TextureRect" parent="TrainingBackground"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_training_background")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Floor1Background" type="CanvasLayer" parent="."]
+visible = false
+layer = -1
+
+[node name="Image" type="TextureRect" parent="Floor1Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = 54.0
+offset_right = -96.0
+offset_bottom = -54.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_floor_1_background")
+expand_mode = 1
+stretch_mode = 5
+modulate = Color(1, 1, 1, 0.78)

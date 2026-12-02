@@ -1,0 +1,60 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ChallengeOverlay.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://pics/ui/challenges/challenge_panel.png" id="2_panel"]
+[ext_resource type="FontFile" uid="uid://cy5c7v1dv31dh" path="res://assets/fonts/CinzelDecorative-Regular.ttf" id="3_font"]
+
+[sub_resource type="FontVariation" id="FontVariation_challenge"]
+base_font = ExtResource("3_font")
+variation_embolden = 0.7
+
+[sub_resource type="Theme" id="Theme_challenge"]
+default_font = SubResource("FontVariation_challenge")
+
+[node name="ChallengeOverlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = SubResource("Theme_challenge")
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.0431373, 0.0235294, 0.12549, 0.6)
+
+[node name="PanelArt" type="Control" parent="."]
+layout_mode = 1
+mouse_filter = 0
+clip_contents = false
+
+[node name="TextureRect" type="TextureRect" parent="PanelArt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_panel")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 1
+
+[node name="Slots" type="Control" parent="PanelArt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

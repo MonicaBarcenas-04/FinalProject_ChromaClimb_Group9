@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/autoload/AudioManager.gd" id="1_script"]
+
+[node name="AudioManager" type="Node"]
+script = ExtResource("1_script")
+
+[node name="Players" type="Node" parent="."]
+
+[node name="Player1" type="AudioStreamPlayer" parent="Players"]
+
+[node name="Player2" type="AudioStreamPlayer" parent="Players"]
+
+[node name="Player3" type="AudioStreamPlayer" parent="Players"]
+
+[node name="Player4" type="AudioStreamPlayer" parent="Players"]
+
+[node name="Player5" type="AudioStreamPlayer" parent="Players"]
+
+[node name="Player6" type="AudioStreamPlayer" parent="Players"]
+
+[node name="Player7" type="AudioStreamPlayer" parent="Players"]
+
+[node name="Player8" type="AudioStreamPlayer" parent="Players"]

@@ -1,0 +1,40 @@
+{
+  "name": "Training Level",
+  "beat_length": 2.0,
+  "par_time": 0,
+  "platforms": [
+    { "x": 0, "y": 2.5, "w": 16, "color": "brass" },
+    { "x": 3.5, "y": 4.6, "w": 4, "color": "blue" },
+    { "x": 9.5, "y": 5.6, "w": 4, "color": "red" },
+    { "x": 2.75, "y": 6.6, "w": 3.5, "color": "yellow" },
+    { "x": 8.75, "y": 7.6, "w": 3.5, "color": "blue" },
+    { "x": 3.75, "y": 8.6, "w": 3.5, "color": "red" },
+    { "x": 10.75, "y": 9.6, "w": 3.5, "color": "yellow" },
+    { "x": 2.75, "y": 10.6, "w": 3.5, "color": "blue" },
+    { "x": 8.75, "y": 11.6, "w": 3.5, "color": "red" },
+    { "x": 4.5, "y": 12.6, "w": 3, "color": "yellow" },
+    { "x": 11.5, "y": 13.6, "w": 3, "color": "blue" },
+    { "x": 3.5, "y": 14.6, "w": 3, "color": "red" },
+    { "x": 6.75, "y": 15.6, "w": 4.5, "color": "brass", "checkpoint": "training_finish" },
+    { "x": 11.5, "y": 16.6, "w": 3, "color": "yellow" },
+    { "x": 2.75, "y": 17.6, "w": 2.5, "color": "red" },
+    { "x": 9.25, "y": 18.6, "w": 2.5, "color": "blue" },
+    { "x": 1.75, "y": 19.6, "w": 2.5, "color": "yellow" },
+    { "x": 3.75, "y": 20.6, "w": 2.5, "color": "red" },
+    { "x": 6.75, "y": 21.6, "w": 4.5, "color": "brass" },
+    { "x": 0.75, "y": 22.9, "w": 5.5, "color": "brass" }
+  ],
+  "shards": [
+    { "x": 6.5, "y": 3.55, "color": "yellow" },
+    { "x": 8.5, "y": 6.1, "color": "yellow" },
+    { "x": 8, "y": 8.1, "color": "yellow" },
+    { "x": 9, "y": 10.1, "color": "yellow" },
+    { "x": 7, "y": 12.1, "color": "yellow" },
+    { "x": 9, "y": 14.1, "color": "yellow" },
+    { "x": 12, "y": 15.1, "color": "yellow" },
+    { "x": 7.2, "y": 17.1, "color": "yellow" },
+    { "x": 7.3, "y": 19.1, "color": "yellow" },
+    { "x": 6.4, "y": 22, "color": "yellow" }
+  ],
+  "sparks": []
+}

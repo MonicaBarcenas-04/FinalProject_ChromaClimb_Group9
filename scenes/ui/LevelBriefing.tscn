@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://c4m7xhp7v3mh6"]
+
+[ext_resource type="Script" path="res://scripts/ui/TrainingBriefing.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/briefing_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/briefing_card_clean.png" id="3_card"]
+[ext_resource type="Texture2D" path="res://assets/ui/briefing_button.png" id="5_button"]
+[ext_resource type="FontFile" uid="uid://cy5c7v1dv31dh" path="res://assets/fonts/CinzelDecorative-Regular.ttf" id="9_font"]
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+base_font = ExtResource("9_font")
+variation_embolden = 0.7
+
+[sub_resource type="Theme" id="Theme_briefing"]
+default_font = SubResource("FontVariation_bold")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty"]
+
+[node name="LevelBriefing" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = false
+theme = SubResource("Theme_briefing")
+script = ExtResource("1_script")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -10
+follow_viewport_enabled = false
+
+[node name="Background" type="TextureRect" parent="BackgroundLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = false
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+texture_filter = 1
+
+[node name="Vignette" type="ColorRect" parent="BackgroundLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.12)
+
+[node name="ContentLayer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Card" type="Control" parent="ContentLayer"]
+layout_mode = 0
+clip_contents = false
+theme = SubResource("Theme_briefing")
+
+[node name="CardArt" type="TextureRect" parent="ContentLayer/Card"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = false
+mouse_filter = 2
+texture = ExtResource("3_card")
+expand_mode = 0
+stretch_mode = 3
+texture_filter = 1
+
+[node name="Safe" type="Control" parent="ContentLayer/Card"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = false
+
+[node name="Title" type="Label" parent="ContentLayer/Card/Safe"]
+layout_mode = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.12, 1)
+theme_override_constants/outline_size = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Intro" type="Label" parent="ContentLayer/Card/Safe"]
+layout_mode = 1
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.12, 1)
+theme_override_constants/outline_size = 2
+theme_override_constants/line_spacing = 6
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="Control" parent="ContentLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_briefing")
+
+[node name="HowToPlay" type="TextureButton" parent="ContentLayer/Buttons"]
+layout_mode = 1
+texture_normal = ExtResource("5_button")
+ignore_texture_size = true
+stretch_mode = 5
+theme_override_styles/focus = SubResource("StyleBoxEmpty")
+
+[node name="StartClimbing" type="TextureButton" parent="ContentLayer/Buttons"]
+layout_mode = 1
+texture_normal = ExtResource("5_button")
+ignore_texture_size = true
+stretch_mode = 5
+theme_override_styles/focus = SubResource("StyleBoxEmpty")
+
+[node name="Back" type="TextureButton" parent="ContentLayer/Buttons"]
+layout_mode = 1
+texture_normal = ExtResource("5_button")
+ignore_texture_size = true
+stretch_mode = 5
+theme_override_styles/focus = SubResource("StyleBoxEmpty")
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+visible = false
+layer = 20
+
+[node name="Panel" type="TextureRect" parent="Overlay"]
+layout_mode = 0
+clip_contents = false
+mouse_filter = 0
+texture = ExtResource("3_card")
+expand_mode = 0
+stretch_mode = 1
+theme = SubResource("Theme_briefing")
+
+[node name="Safe" type="Control" parent="Overlay/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = false
+
+[node name="Title" type="Label" parent="Overlay/Panel/Safe"]
+layout_mode = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.12, 1)
+theme_override_constants/outline_size = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsList" type="VBoxContainer" parent="Overlay/Panel/Safe"]
+layout_mode = 1
+clip_contents = false
+
+[node name="Tip" type="Label" parent="Overlay/Panel/Safe"]
+layout_mode = 1
+theme_override_colors/font_color = Color(1, 0.843137, 0.415686, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.04, 0.12, 1)
+theme_override_constants/outline_size = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Close" type="TextureButton" parent="Overlay"]
+layout_mode = 0
+texture_normal = ExtResource("5_button")
+ignore_texture_size = true
+stretch_mode = 5
+theme_override_styles/focus = SubResource("StyleBoxEmpty")
+theme = SubResource("Theme_briefing")

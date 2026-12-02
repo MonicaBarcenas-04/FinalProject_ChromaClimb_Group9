@@ -1,0 +1,80 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/lumi/clean/idle.png" id="1_idle"]
+[ext_resource type="Texture2D" path="res://assets/lumi/clean/walk_1.png" id="2_walk_1"]
+[ext_resource type="Texture2D" path="res://assets/lumi/clean/walk_2.png" id="3_walk_2"]
+[ext_resource type="Texture2D" path="res://assets/lumi/clean/walk_3.png" id="4_walk_3"]
+[ext_resource type="Texture2D" path="res://assets/lumi/clean/walk_4.png" id="5_walk_4"]
+[ext_resource type="Texture2D" path="res://assets/lumi/clean/jump.png" id="6_jump"]
+[ext_resource type="Texture2D" path="res://assets/lumi/clean/fall.png" id="7_fall"]
+[ext_resource type="Texture2D" path="res://assets/lumi/clean/land.png" id="8_land"]
+[ext_resource type="Texture2D" path="res://assets/lumi/clean/dash.png" id="9_dash"]
+[ext_resource type="Texture2D" path="res://assets/lumi/clean/win.png" id="10_win"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_idle")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_walk_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_walk_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_walk_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_walk_4")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_jump")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_fall")
+}],
+"loop": false,
+"name": &"fall",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_land")
+}],
+"loop": false,
+"name": &"land",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_dash")
+}],
+"loop": false,
+"name": &"dash",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_win")
+}],
+"loop": false,
+"name": &"win",
+"speed": 1.0
+}]

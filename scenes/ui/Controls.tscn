@@ -1,0 +1,268 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/TowerMapShell.tscn" id="1_shell"]
+[ext_resource type="Script" path="res://scripts/ui/ControlsSettings.gd" id="2_script"]
+[ext_resource type="FontFile" uid="uid://cy5c7v1dv31dh" path="res://assets/fonts/CinzelDecorative-Regular.ttf" id="3_font"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SharedBackground.tscn" id="4_background"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MenuButton.tscn" id="5_menu_button"]
+
+[sub_resource type="FontVariation" id="FontVariation_controls"]
+base_font = ExtResource("3_font")
+variation_embolden = 0.5
+
+[sub_resource type="Theme" id="Theme_controls"]
+default_font = SubResource("FontVariation_controls")
+default_font_size = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_binding"]
+bg_color = Color(0.055, 0.035, 0.09, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.43, 0.27, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_binding_hover"]
+bg_color = Color(0.08, 0.055, 0.12, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.53, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_binding_pressed"]
+bg_color = Color(0.12, 0.08, 0.16, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.53, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Controls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_controls")
+script = ExtResource("2_script")
+
+[node name="Background" parent="." instance=ExtResource("4_background")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundDim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3)
+
+[node name="Shell" parent="." instance=ExtResource("1_shell")]
+layout_mode = 1
+
+[node name="Background" parent="Shell"]
+visible = false
+
+[node name="Dim" parent="Shell"]
+visible = false
+
+[node name="Title" type="Label" parent="."]
+offset_left = 560.0
+offset_top = 150.0
+offset_right = 1360.0
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_font_sizes/font_size = 44
+text = "BLEND CONTROLS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Help" type="Label" parent="."]
+offset_left = 650.0
+offset_top = 238.0
+offset_right = 1270.0
+offset_bottom = 294.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_font_sizes/font_size = 20
+text = "Select a binding, then press a free key or gamepad button. Conflicts are rejected."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="KeyboardHeader" type="Label" parent="."]
+offset_left = 850.0
+offset_top = 296.0
+offset_right = 1060.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(1, 0.85098, 0.52549, 1)
+theme_override_font_sizes/font_size = 22
+text = "KEYBOARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GamepadHeader" type="Label" parent="."]
+offset_left = 1080.0
+offset_top = 296.0
+offset_right = 1300.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(1, 0.85098, 0.52549, 1)
+theme_override_font_sizes/font_size = 22
+text = "GAMEPAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Orange" type="Label" parent="."]
+offset_left = 650.0
+offset_top = 356.0
+offset_right = 830.0
+offset_bottom = 430.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_font_sizes/font_size = 30
+text = "Orange"
+vertical_alignment = 1
+
+[node name="OrangeKeyboard" type="Button" parent="."]
+offset_left = 850.0
+offset_top = 356.0
+offset_right = 1060.0
+offset_bottom = 430.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_colors/font_hover_color = Color(1, 0.85098, 0.52549, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_binding")
+theme_override_styles/hover = SubResource("StyleBoxFlat_binding_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_binding_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_binding_hover")
+text = "U"
+
+[node name="OrangeGamepad" type="Button" parent="."]
+offset_left = 1080.0
+offset_top = 356.0
+offset_right = 1300.0
+offset_bottom = 430.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_colors/font_hover_color = Color(1, 0.85098, 0.52549, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_binding")
+theme_override_styles/hover = SubResource("StyleBoxFlat_binding_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_binding_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_binding_hover")
+text = "LB"
+
+[node name="Green" type="Label" parent="."]
+offset_left = 650.0
+offset_top = 466.0
+offset_right = 830.0
+offset_bottom = 540.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_font_sizes/font_size = 30
+text = "Green"
+vertical_alignment = 1
+
+[node name="GreenKeyboard" type="Button" parent="."]
+offset_left = 850.0
+offset_top = 466.0
+offset_right = 1060.0
+offset_bottom = 540.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_colors/font_hover_color = Color(1, 0.85098, 0.52549, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_binding")
+theme_override_styles/hover = SubResource("StyleBoxFlat_binding_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_binding_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_binding_hover")
+text = "I"
+
+[node name="GreenGamepad" type="Button" parent="."]
+offset_left = 1080.0
+offset_top = 466.0
+offset_right = 1300.0
+offset_bottom = 540.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_colors/font_hover_color = Color(1, 0.85098, 0.52549, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_binding")
+theme_override_styles/hover = SubResource("StyleBoxFlat_binding_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_binding_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_binding_hover")
+text = "RB"
+
+[node name="Purple" type="Label" parent="."]
+offset_left = 650.0
+offset_top = 576.0
+offset_right = 830.0
+offset_bottom = 650.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_font_sizes/font_size = 30
+text = "Purple"
+vertical_alignment = 1
+
+[node name="PurpleKeyboard" type="Button" parent="."]
+offset_left = 850.0
+offset_top = 576.0
+offset_right = 1060.0
+offset_bottom = 650.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_colors/font_hover_color = Color(1, 0.85098, 0.52549, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_binding")
+theme_override_styles/hover = SubResource("StyleBoxFlat_binding_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_binding_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_binding_hover")
+text = "O"
+
+[node name="PurpleGamepad" type="Button" parent="."]
+offset_left = 1080.0
+offset_top = 576.0
+offset_right = 1300.0
+offset_bottom = 650.0
+theme_override_colors/font_color = Color(0.984314, 0.968627, 0.937255, 1)
+theme_override_colors/font_hover_color = Color(1, 0.85098, 0.52549, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_binding")
+theme_override_styles/hover = SubResource("StyleBoxFlat_binding_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_binding_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_binding_hover")
+text = "R3"
+
+[node name="Status" type="Label" parent="."]
+offset_left = 620.0
+offset_top = 686.0
+offset_right = 1300.0
+offset_bottom = 750.0
+theme_override_colors/font_color = Color(1, 0.85098, 0.52549, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Back" parent="." instance=ExtResource("5_menu_button")]
+offset_left = 760.0
+offset_top = 850.0
+offset_right = 1160.0
+offset_bottom = 930.0
+theme_override_colors/font_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_font_sizes/font_size = 22
+text = "BACK TO SETTINGS"

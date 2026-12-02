@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/Checkpoint.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/images/world/CheckpointGear.png" id="2_gear"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_checkpoint"]
+size = Vector2(112, 112)
+
+[node name="Checkpoint" type="Area2D"]
+script = ExtResource("1_script")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_checkpoint")
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("2_gear")
+scale = Vector2(0.8, 0.8)

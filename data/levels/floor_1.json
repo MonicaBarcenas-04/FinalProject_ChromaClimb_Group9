@@ -1,0 +1,56 @@
+{
+  "name": "Gearworks Base",
+  "beat_length": 2.0,
+  "par_time": 150,
+  "challenge_shard_total": 30,
+  "description": "Use the primary colors and learn basic phase timing in Gearworks Base.",
+  "checkpoints": [
+    { "id": "gearworks_p8", "order": 1, "platform_id": "P8", "x": 780, "y": -436 },
+    { "id": "gearworks_p16", "order": 2, "platform_id": "P16", "x": 780, "y": -1716 },
+    { "id": "gearworks_p24", "order": 3, "platform_id": "P24", "x": 780, "y": -2996 }
+  ],
+  "platforms": [
+    { "x": 0, "y": 3, "w": 16, "color": "brass" },
+    { "x": 6, "y": 3, "w": 3, "color": "red", "phase_colors": ["red", "red", "red"] },
+    { "x": 9, "y": 6, "w": 3, "color": "red", "phase_colors": ["red", "red", "red"] },
+    { "x": 5, "y": 9, "w": 3, "color": "red", "phase_colors": ["red", "red", "red"] },
+    { "x": 6, "y": 12, "w": 4, "color": "brass" },
+    { "x": 11, "y": 14, "w": 3, "color": "blue", "phase_colors": ["blue", "yellow", "red"] },
+    { "x": 5, "y": 16, "w": 3, "color": "red", "phase_colors": ["red", "blue", "yellow"] },
+    { "x": 10, "y": 19, "w": 3, "color": "blue", "phase_colors": ["blue", "yellow", "red"] },
+    { "x": 4, "y": 21, "w": 3, "color": "red", "phase_colors": ["red", "blue", "yellow"] },
+    { "x": 7, "y": 24, "w": 4, "color": "brass" },
+    { "x": 11, "y": 26, "w": 3, "color": "yellow", "phase_colors": ["yellow", "red", "blue"] },
+    { "x": 6, "y": 28, "w": 3, "color": "blue", "phase_colors": ["blue", "yellow", "red"] },
+    { "x": 11, "y": 30, "w": 3, "color": "yellow", "phase_colors": ["yellow", "red", "blue"] },
+    { "x": 5, "y": 32, "w": 3, "color": "blue", "phase_colors": ["blue", "yellow", "red"] },
+    { "x": 10, "y": 34, "w": 3, "color": "yellow", "phase_colors": ["yellow", "red", "blue"] },
+    { "x": 6, "y": 36, "w": 4, "color": "brass" },
+    { "x": 11, "y": 38, "w": 3, "color": "red", "phase_colors": ["red", "yellow", "blue"] },
+    { "x": 5, "y": 40, "w": 3, "color": "yellow", "phase_colors": ["yellow", "blue", "red"] },
+    { "x": 10, "y": 42, "w": 3, "color": "blue", "phase_colors": ["blue", "red", "yellow"] },
+    { "x": 4, "y": 44, "w": 3, "color": "red", "phase_colors": ["red", "yellow", "blue"] },
+    { "x": 9, "y": 46, "w": 3, "color": "yellow", "phase_colors": ["yellow", "blue", "red"] },
+    { "x": 6, "y": 48, "w": 4, "color": "brass" },
+    { "x": 11, "y": 50, "w": 3, "color": "blue", "phase_colors": ["blue", "red", "yellow"] },
+    { "x": 5, "y": 52, "w": 3, "color": "red", "phase_colors": ["red", "yellow", "blue"] },
+    { "x": 6, "y": 59, "w": 4, "color": "brass" }
+  ],
+  "shards": [
+    { "x": 12.5, "y": 5.6, "color": "yellow" },
+    { "x": 6.5, "y": 7.6, "color": "blue" },
+    { "x": 5.5, "y": 11.8, "color": "blue" },
+    { "x": 11.5, "y": 13.6, "color": "yellow" },
+    { "x": 1, "y": 28, "color": "purple" },
+    { "x": 15, "y": 51, "color": "purple" }
+  ],
+  "sparks": [
+    { "x": 8, "y": 9.5 },
+    { "x": 8, "y": 43.2 }
+  ],
+  "hazards": [
+    { "type": "steam", "x": 2.5, "y": 15, "width": 1, "height": 1 },
+    { "type": "steam", "x": 13.5, "y": 27, "width": 1, "height": 1 },
+    { "type": "steam", "x": 2.5, "y": 37, "width": 1, "height": 1 }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "default_prices": {
+    "outfit": 80,
+    "hair": 60,
+    "accessories": 40
+  },
+  "prices": {}
+}

@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/BlackGlass.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/hazards/black_glass.png" id="2_art"]
+
+[node name="BlackGlass" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="CollisionPolygon" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-22.4, 0, 22.4, 0, 16, -24, 11, -43, 6, -25, 0, -51.2, -5, -25, -13, -40, -17, -24)
+
+[node name="Glow" type="Sprite2D" parent="."]
+position = Vector2(0, -31)
+z_index = -1
+texture_filter = 2
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -31.125)
+texture = ExtResource("2_art")
+texture_filter = 2

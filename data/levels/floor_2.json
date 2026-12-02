@@ -1,0 +1,59 @@
+{
+  "name": "Pendulum Hall",
+  "par_time": 180,
+  "beat_length": 3.2,
+  "challenge_shard_total": 7,
+  "attunement_rules": {
+    "attune_cooldown": 0.1,
+    "platform_grace": 0.15,
+    "landing_leniency": 0.15,
+    "attune_buffer": 0.12,
+    "warning_lead": 1.0,
+    "ghost_saturation": 1.0,
+    "landing_catch_distance": 80.0,
+    "onboarding_platform_count": 4,
+    "section3_start_index": 10,
+    "section2_hold_beats": 2
+  },
+  "background": "res://pics/backgrounds/floor2_pendulum_hall_bg.png",
+  "description": "Cross the moving platforms and avoid the Pendulum Blades in Pendulum Hall.",
+  "checkpoints": [
+    { "id": "checkpoint_15", "order": 1, "platform_id": "route_15", "height": 15, "x": 960, "y": 51 },
+    { "id": "checkpoint_27", "order": 2, "platform_id": "route_27", "height": 27, "x": 1120, "y": -717 },
+    { "id": "checkpoint_39", "order": 3, "platform_id": "route_39", "height": 39, "x": 800, "y": -1485 },
+    { "id": "checkpoint_51", "order": 4, "platform_id": "route_51", "height": 51, "x": 1120, "y": -2253 },
+    { "id": "checkpoint_63", "order": 5, "platform_id": "route_63", "height": 63, "x": 800, "y": -3021 },
+    { "id": "checkpoint_75", "order": 6, "platform_id": "route_75", "height": 75, "x": 1120, "y": -3789 },
+    { "id": "floor_exit", "order": 7, "platform_id": "route_79", "height": 79, "x": 1120, "y": -3973 }
+  ],
+  "main_platform": {
+    "center_y": 1032,
+    "width": 576,
+    "height": 32
+  },
+  "route": {
+    "start": 3,
+    "end": 80,
+    "step": 2,
+    "centered_columns": true,
+    "finish_column": 0,
+    "columns": [-2.5, 2.5, -2.5, 2.5, -2.5, 2.5, 0],
+    "colors": [
+      "red", "red", "red", "yellow",
+      "yellow", "yellow", "blue", "blue", "red", "red",
+      "yellow", "yellow", "blue", "blue", "red", "red",
+      "yellow", "yellow", "blue", "blue", "red", "red",
+      "yellow", "yellow", "blue", "blue", "red", "red",
+      "yellow", "yellow", "blue", "blue", "red", "red",
+      "yellow", "yellow", "blue", "blue", "red"
+    ],
+    "phase_cycle": true,
+    "checkpoint_every": 12,
+    "shard_every": 6
+  },
+  "hazards": [
+    { "type": "pendulum", "x": 7.5, "y": 24.5, "blade_length_tiles": 5.0, "swing_angle_deg": 35.0, "swing_period": 2.4, "start_phase": 0.0 },
+    { "type": "pendulum", "x": 7.5, "y": 52.5, "blade_length_tiles": 5.0, "swing_angle_deg": 35.0, "swing_period": 2.4, "start_phase": 0.5 },
+    { "type": "black_glass", "x": 15.7, "y": 40, "width": 0.7, "height": 5 }
+  ]
+}

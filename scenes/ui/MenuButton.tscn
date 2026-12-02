@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://ca85gyh815hnw"]
+
+[ext_resource type="Texture2D" uid="uid://deqffcd726vkt" path="res://assets/images/ui/OrnateGoldenScrollBanner.png" id="1_banner"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_transparent"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glow"]
+bg_color = Color(0.956863, 0.788235, 0.365, 0.25)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lock"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_color = Color(0.266667, 0.168627, 0.07451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[node name="MenuButton" type="Button" unique_id=1810164160]
+custom_minimum_size = Vector2(400, 80)
+theme_override_styles/normal = SubResource("StyleBoxFlat_transparent")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_transparent")
+theme_override_styles/hover = SubResource("StyleBoxFlat_transparent")
+theme_override_styles/focus = SubResource("StyleBoxFlat_transparent")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1942424141]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.788235, 0.235294, 1)
+
+[node name="ButtonArt" type="NinePatchRect" parent="." unique_id=785781590]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_banner")
+
+[node name="FocusGlow" type="Panel" parent="." unique_id=425218331]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.025
+anchor_top = -0.08
+anchor_right = 1.025
+anchor_bottom = 1.08
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_glow")
+
+[node name="Highlight" type="ColorRect" parent="." unique_id=405709025]
+layout_mode = 1
+offset_left = 60.0
+offset_top = 9.0
+offset_right = 340.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.96, 0.82, 0.35)
+
+[node name="Title" type="Label" parent="." unique_id=1154819317]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 28.0
+offset_right = 350.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.266667, 0.168627, 0.07451, 1)
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="." unique_id=977351986]
+layout_mode = 1
+offset_left = 50.0
+offset_top = 54.0
+offset_right = 350.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.443137, 0.317647, 0.172549, 1)
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockIcon" type="Control" parent="." unique_id=2011528404]
+visible = false
+layout_mode = 1
+anchors_preset = 0
+offset_left = 318.0
+offset_top = 27.0
+offset_right = 340.0
+offset_bottom = 54.0
+mouse_filter = 2
+
+[node name="Shackle" type="Panel" parent="LockIcon" unique_id=1766245289]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 20.0
+offset_bottom = 22.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lock")
+
+[node name="LockBody" type="ColorRect" parent="LockIcon" unique_id=2062745248]
+layout_mode = 0
+offset_top = 12.0
+offset_right = 22.0
+offset_bottom = 28.0
+mouse_filter = 2
+color = Color(0.266667, 0.168627, 0.07451, 1)

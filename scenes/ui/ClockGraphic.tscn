@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/images/ui/ClockLogo.png" id="1_clock"]
+[ext_resource type="Script" path="res://scripts/ui/ClockHands.gd" id="2_hands"]
+
+[node name="ClockGraphic" type="Node2D"]
+
+[node name="Artwork" type="Sprite2D" parent="."]
+scale = Vector2(0.427, 0.427)
+texture = ExtResource("1_clock")
+
+[node name="ClockHands" type="Node2D" parent="."]
+position = Vector2(0, -8.5)
+z_index = 1
+script = ExtResource("2_hands")

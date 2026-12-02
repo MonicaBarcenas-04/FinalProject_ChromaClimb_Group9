@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/PendulumBlade.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://pics/hazards/pendulum_blade_vertical.png" id="2_blade"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_head"]
+resource_local_to_scene = true
+radius = 20.0
+
+[node name="PendulumBlade" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Blade" type="Sprite2D" parent="."]
+centered = false
+offset = Vector2(0, 0)
+rotation = 0.0
+texture = ExtResource("2_blade")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_head")
+
+[node name="TipGlow" type="Sprite2D" parent="."]
+z_index = -1
+
+[node name="DebugPivot" type="Polygon2D" parent="."]
+visible = false
+
+[node name="DebugTail" type="Polygon2D" parent="."]
+visible = false
+
+[node name="DebugHead" type="Polygon2D" parent="."]
+visible = false
+
+[node name="HitboxDebug" type="Line2D" parent="."]
+visible = false
+width = 2.0
+default_color = Color(0.2, 1.0, 0.82, 0.95)
